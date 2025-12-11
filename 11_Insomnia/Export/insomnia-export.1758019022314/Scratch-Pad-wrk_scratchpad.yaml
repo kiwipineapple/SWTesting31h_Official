@@ -1,0 +1,292 @@
+type: collection.insomnia.rest/5.0
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1757930521651
+  modified: 1757930521651
+  description: ""
+collection:
+  - name: DummyJSONeCommerce
+    meta:
+      id: fld_c3762ca381be460ab299e5dc0bb27d77
+      created: 1758012108405
+      modified: 1758018946663
+      sortKey: -1758012108405
+      description: ""
+    children:
+      - name: Products
+        meta:
+          id: fld_081aa085e75c43669f73c11ac205dae4
+          created: 1758018480561
+          modified: 1758018480561
+          sortKey: -1758018480561
+          description: ""
+        children:
+          - url: https://dummyjson.com/products/categories
+            name: Get_All_Categories
+            meta:
+              id: req_580a4975a6394fa4bb61cd058e337c98
+              created: 1758018446142
+              modified: 1758018962063
+              isPrivate: false
+              description: ""
+              sortKey: -1758018487083
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/11.6.0
+                id: pair_471ccd87579d40dc9c2ee44791b66cfa
+                type: text
+                multiline: false
+            scripts:
+              afterResponse: |2+
+                 
+                insomnia.test('Check if status is 200', () => {
+                    insomnia.expect(insomnia.response.code).to.eql(200);
+                });
+
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: https://dummyjson.com/products
+            name: Get_All_Products
+            meta:
+              id: req_a0f6e123a39a4b448fd8bbb773fabf90
+              created: 1758018532507
+              modified: 1758018965814
+              isPrivate: false
+              description: ""
+              sortKey: -1758018532507
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/11.6.0
+            scripts:
+              afterResponse: |+
+                
+                insomnia.test('Check if status is 200', () => {
+                    insomnia.expect(insomnia.response.code).to.eql(200);
+                });
+
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: https://dummyjson.com/products/1
+            name: Get_Product_By_ID
+            meta:
+              id: req_6de0b1f093d947fc8ace7f1473f81905
+              created: 1758018573016
+              modified: 1758018957476
+              isPrivate: false
+              description: ""
+              sortKey: -1758018573016
+            method: GET
+            headers:
+              - name: User-Agent
+                value: insomnia/11.6.0
+            scripts:
+              afterResponse: |+
+                
+                insomnia.test('Check if status is 200', () => {
+                    insomnia.expect(insomnia.response.code).to.eql(200);
+                });
+
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+      - name: Users
+        meta:
+          id: fld_65d534830e34450b973d313ced6b6f28
+          created: 1758018492884
+          modified: 1758018499619
+          sortKey: -1758018492884
+          description: ""
+        children:
+          - url: https://dummyjson.com/auth/login
+            name: Auth_Login
+            meta:
+              id: req_255ed7d0cebb4e43b8c0d7dac7189771
+              created: 1758016661817
+              modified: 1758018913662
+              isPrivate: false
+              description: ""
+              sortKey: -1758018505103
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                  "username": "emilys",
+                  "password": "emilyspass",
+                  "expiresInMins": 30
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+              - name: User-Agent
+                value: insomnia/11.6.0
+            authentication:
+              type: none
+            scripts:
+              afterResponse: |+
+                
+                insomnia.test('Check if status is 200', () => {
+                    insomnia.expect(insomnia.response.code).to.eql(200);
+                });
+
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+  - name: OpeanWeatherMap
+    meta:
+      id: fld_5cc8a8baac364a5cb88baa6d37ecba11
+      created: 1758012225876
+      modified: 1758016150386
+      sortKey: -1758012225876
+      description: ""
+    children:
+      - url: "{{ _.BASE_URL_CURRENT }}?q={{ _.CITY }}&appid={{ _.API_KEY }}&units={{
+          _.UNITS }}&lang=de"
+        name: Current_Weather_DE
+        meta:
+          id: req_1ed6b5c1196045bdbbad8f2331e772d4
+          created: 1758012276246
+          modified: 1758018168257
+          isPrivate: false
+          description: ""
+          sortKey: -1758012276246
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.0
+        scripts:
+          afterResponse: |+
+            
+            insomnia.test('Check if status is 200', () => {
+                insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: https://api.openweathermap.org/data/2.5/weather?q=Berlin&appid=a40d32d92994f36fbf31e815dc7b86b7&units=metric&lang=sp
+        name: Current_Weather_SP
+        meta:
+          id: req_3d1e5e78da0d49a9bd18b1de36842f79
+          created: 1758012472185
+          modified: 1758015509086
+          isPrivate: false
+          description: ""
+          sortKey: -1758012472185
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.0
+        scripts:
+          afterResponse: >
+            
+            insomnia.test('Check if status is 200', () => {
+                insomnia.expect(insomnia.response.code).to.eql(200);
+            });
+
+
+            insomnia.test("Validate OpenWeather API Response", () => {
+                // Parse the response JSON
+                const data = insomnia.response.body ? JSON.parse(insomnia.response.body) : {};
+
+                // 1. Check HTTP status code
+                insomnia.expect(insomnia.response.code).to.eql(200);
+
+                // 2. Check that the cod field in JSON is 200
+                insomnia.expect(data.cod).to.eql(200);
+
+                // 3. Check that the city name is Berlin
+                insomnia.expect(data.name).to.eql("Berlin");
+
+             
+                // 6. Check that temperature is a number
+                insomnia.expect(data.main.temp).to.be.a("number");
+
+                // 7. Optional: Check coordinates
+                insomnia.expect(data.coord.lon).to.eql(13.4105);
+                insomnia.expect(data.coord.lat).to.eql(52.5244);
+
+
+
+             
+            });
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1757930543286
+    modified: 1758018984027
+  cookies:
+    - key: accessToken
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3NTgwMTg5ODMsImV4cCI6MTc1ODAyMDc4M30.ukHnUz63OrR5Si5lZRWYNZqu5_4zSzkuyRf56HQHwFM
+      maxAge: 1800
+      domain: dummyjson.com
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+      creation: 2025-09-16T10:01:00.660Z
+      lastAccessed: 2025-09-16T10:36:24.026Z
+      id: 2fbbd1d6-e613-4529-8f9a-eecb86a59097
+    - key: refreshToken
+      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3NTgwMTg5ODMsImV4cCI6MTc2MDYxMDk4M30.5ErACSmbTG1_2M6JDWsheRTVgOqRko0wlB9YWsMRvTM
+      maxAge: 1800
+      domain: dummyjson.com
+      path: /
+      secure: true
+      httpOnly: true
+      hostOnly: true
+      creation: 2025-09-16T10:01:00.662Z
+      lastAccessed: 2025-09-16T10:36:24.027Z
+      id: fff93d28-0337-41d7-bb19-2dbf5da88b08
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1757930543077
+    modified: 1758018243572
+    isPrivate: false
+  data:
+    BASE_URL_CURRENT: https://api.openweathermap.org/data/2.5/weather
+    API_KEY: bdb6a08fd9e42d11ee05d38b6218215f
+    LANG: sp
+    UNITS: metric
+    CITY: Berlin
